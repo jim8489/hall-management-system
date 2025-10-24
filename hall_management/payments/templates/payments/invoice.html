@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice - {{ txn.txn_id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .details { margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        table, th, td { border: 1px solid #000; }
+        th, td { padding: 8px; text-align: left; }
+        .total { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Hall Management Invoice</h1>
+        <p>Transaction ID: {{ txn.txn_id }}</p>
+    </div>
+
+    <div class="details">
+        <p><strong>Student:</strong> {{ txn.student_name }}</p>
+        <p><strong>Student ID:</strong> {{ txn.student_student_id }}</p>
+        <p><strong>Room:</strong> {{ txn.student_room }}</p>
+        <p><strong>Month:</strong> {{ bill.month|date:"F Y" }}</p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Amount (৳)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Monthly Hall Bill</td>
+                <td>{{ bill.amount }}</td>
+            </tr>
+            <tr>
+                <td class="total">Total Paid</td>
+                <td class="total">{{ bill.amount }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p style="margin-top: 30px;">Thank you for your payment.</p>
+</body>
+</html>
