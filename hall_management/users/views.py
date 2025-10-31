@@ -79,7 +79,6 @@ class LoginView(APIView):
         })
 
 
-# Optional: logout by blacklisting refresh token
 class LogoutView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
