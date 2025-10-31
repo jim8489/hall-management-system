@@ -168,7 +168,6 @@ class ResolveComplaintView(APIView):
         c.save()
         return Response({"resolved":True})
     
-# warden/views.py
 from rest_framework import generics, permissions
 from .models import Notice
 from .serializers import NoticeSerializer
