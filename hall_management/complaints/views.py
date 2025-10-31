@@ -39,7 +39,6 @@ class StudentComplaintListCreate(generics.ListCreateAPIView):
             )
 
 
-# Warden can view ALL complaints
 class WardenComplaintList(generics.ListAPIView):
     serializer_class = ComplaintSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -48,7 +47,6 @@ class WardenComplaintList(generics.ListAPIView):
         return Complaint.objects.all().order_by("-created_at")
 
 
-# Warden can mark a complaint as resolved
 class ResolveComplaintView(generics.UpdateAPIView):
     queryset = Complaint.objects.all()
     serializer_class = ComplaintSerializer
